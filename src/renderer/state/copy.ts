@@ -20,12 +20,12 @@ export function copy(state: SleuthState): boolean {
     Array.isArray(selectedRangeEntries) &&
     selectedRangeEntries.length > 1
   ) {
-    window.Sleuth.clipboard.writeText(
+    navigator.clipboard.writeText(
       selectedRangeEntries.map(getCopyText).join('\n'),
     );
     return true;
   } else if (shouldCopy && selectedEntry) {
-    window.Sleuth.clipboard.writeText(getCopyText(selectedEntry));
+    navigator.clipboard.writeText(getCopyText(selectedEntry));
     return true;
   }
 

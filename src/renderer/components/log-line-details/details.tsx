@@ -69,10 +69,10 @@ export const LogLineDetails = observer((props: LogLineDetailsProps) => {
                       const copyText = selectedRangeEntries
                         .map(getCopyText)
                         .join('\n');
-                      window.Sleuth.clipboard.writeText(copyText);
+                      navigator.clipboard.writeText(copyText);
                     } else if (selectedEntry) {
                       const copyText = getCopyText(selectedEntry);
-                      window.Sleuth.clipboard.writeText(copyText);
+                      navigator.clipboard.writeText(copyText);
                     }
                   }}
                 >

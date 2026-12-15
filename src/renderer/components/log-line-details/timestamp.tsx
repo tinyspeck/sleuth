@@ -16,7 +16,7 @@ export function Timestamp(props: TimestampProps) {
   // the timestamp
   const onClick = () => {
     setLabel('Copied!');
-    window.Sleuth.clipboard.writeText(datetime);
+    navigator.clipboard.writeText(datetime);
     setTimeout(() => setLabel(datetime), 2000);
   };
 
