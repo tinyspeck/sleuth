@@ -488,7 +488,7 @@ export const LogTable = observer((props: LogTableProps) => {
             } else {
               copyText = getCopyText(rowData);
             }
-            window.Sleuth.clipboard.writeText(copyText);
+            navigator.clipboard.writeText(copyText);
             break;
           }
           case LogLineContextMenuActions.OPEN_SOURCE: {

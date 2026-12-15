@@ -341,7 +341,7 @@ export function decompressBookmark(
  *
  * @param {SleuthState} state
  */
-export function exportBookmarks(state: SleuthState) {
+export async function exportBookmarks(state: SleuthState) {
   const source = state.source ? state.source.split(/[/\\]/).pop() || '' : '';
   const serialized = state.bookmarks
     .map(serializeBookmark)
@@ -357,7 +357,7 @@ export function exportBookmarks(state: SleuthState) {
 
   log.info(`Exporting bookmarks`, { serialized, data, link });
 
-  window.Sleuth.clipboard.writeText(link);
+  await navigator.clipboard.writeText(link);
   alert(`A link containing the bookmarks has been written to your clipboard.`);
 }
 

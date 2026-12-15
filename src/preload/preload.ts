@@ -14,14 +14,7 @@ import {
 } from '../interfaces';
 import { ReadFileResult } from '../main/filesystem/read-file';
 import { ColorTheme } from '../renderer/components/preferences/preferences';
-import {
-  clipboard,
-  shell,
-  ipcRenderer,
-  webUtils,
-  contextBridge,
-  app,
-} from 'electron';
+import { shell, ipcRenderer, webUtils, contextBridge, app } from 'electron';
 import { Editor } from '../renderer/components/preferences/preferences-utils';
 import type {
   AiMessage,
@@ -136,9 +129,6 @@ export const SleuthAPI = {
   getPathForFile: (file: File) => webUtils.getPathForFile(file),
   openFile: (url: string) => ipcRenderer.invoke(IpcEvents.OPEN_FILE, url),
   openExternal: (url: string) => shell.openExternal(url),
-  clipboard: {
-    writeText: (text: string) => clipboard.writeText(text),
-  },
   openLineInSource: (
     line: number,
     sourceFile: string,
